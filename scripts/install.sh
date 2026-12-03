@@ -21,4 +21,13 @@ cp "$REPO_ROOT/sidecars/agy_meter/panel.html" "$PLUGIN_DIR/sidecars/agy_meter/pa
 printf 'Installed agy-meter plugin to %s\n' "$PLUGIN_DIR"
 printf '1. Enable "AGY Meter" in Antigravity -> Customizations -> Installed.\n'
 printf '2. Aux Pane works immediately without flags.\n'
-printf '3. For the inline composer footer bar (zero app.asar patching), launch Antigravity with --remote-debugging-port=0 (see scripts/launch-with-cdp.sh).\n'
+if [ "$(uname -s)" = "Darwin" ]; then
+  if [ "${1-}" = "--with-launcher" ]; then
+    sh "$SCRIPT_DIR/create-macos-launcher.sh"
+  else
+    printf '3. For the inline composer bar on macOS (zero app.asar patching), create a Dock launcher once:\n'
+    printf '   ./scripts/create-macos-launcher.sh\n'
+  fi
+else
+  printf '3. For the inline composer bar (zero app.asar patching), launch Antigravity with --remote-debugging-port=0.\n'
+fi

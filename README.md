@@ -38,14 +38,15 @@ cd agy-meter
 
 1. Open Antigravity → **Customizations → Installed**, and enable **AGY Meter**.
 2. The native **Aux Pane** view (`AGY Meter`) works immediately with no extra flags.
-3. To enable the **inline composer footer bar** without modifying `app.asar`, launch Antigravity with a loopback DevTools port:
-
-```bash
-# macOS
-./scripts/launch-with-cdp.sh
-# or directly:
-open -a /Applications/Antigravity.app --args --remote-debugging-port=0
-```
+3. To enable the **inline composer footer bar** without modifying `app.asar`:
+   - **macOS (recommended, one-time setup)**: generate a lightweight Dock/Spotlight launcher with Antigravity's official icon (zero background daemon, never touches `Antigravity.app`):
+     ```bash
+     ./scripts/create-macos-launcher.sh
+     # or install plugin + launcher together:
+     ./scripts/install.sh --with-launcher
+     ```
+     Then drag `Antigravity (Meter).app` from `/Applications` into your Dock and open it like the regular app.
+   - **CLI / Linux / Windows**: launch Antigravity with `--remote-debugging-port=0` (or add the flag to your desktop shortcut).
 
 ## Uninstall
 

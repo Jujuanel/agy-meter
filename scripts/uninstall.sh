@@ -9,3 +9,10 @@ if [ -d "$PLUGIN_DIR" ]; then
 else
   printf 'Nothing to remove (%s does not exist)\n' "$PLUGIN_DIR"
 fi
+
+for launcher in "/Applications/Antigravity (Meter).app" "$HOME/Applications/Antigravity (Meter).app"; do
+  if [ -d "$launcher" ]; then
+    rm -rf "$launcher"
+    printf 'Removed launcher %s\n' "$launcher"
+  fi
+done
