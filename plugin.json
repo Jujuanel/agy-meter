@@ -1,0 +1,7 @@
+{
+  "name": "agy-meter",
+  "displayName": "AGY Meter",
+  "version": "1.0.0",
+  "description": "Local read-only session telemetry for Google Antigravity: composer bar (TPS, TTFT, elapsed time, context ring) and hover detail card (turn timing, thinking/output split, session context & cache hit rate).",
+  "logo": "assets/logo.svg"
+}

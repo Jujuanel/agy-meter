@@ -1,0 +1,27 @@
+{
+  "name": "agy-meter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lightweight, local-only, read-only session telemetry bar and Aux Pane monitor for Google Antigravity Desktop.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node tests/bench.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jujuanel/agy-meter.git"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "telemetry",
+    "sidecar",
+    "token-usage",
+    "ttft",
+    "tps"
+  ]
+}
