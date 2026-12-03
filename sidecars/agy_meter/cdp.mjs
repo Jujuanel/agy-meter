@@ -8,6 +8,7 @@
  */
 
 import { readFileSync, statSync } from 'node:fs';
+import { get as httpGet } from 'node:http';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { buildOverlayBootstrapScript } from './overlay.mjs';
@@ -236,11 +237,25 @@ export class LoopbackCdpInjector {
   }
 
   async #listPageTargets(port) {
-    const res = await fetch(`http://127.0.0.1:${port}/json/list`, {
-      signal: AbortSignal.timeout(1500),
+    const raw = await new Promise((resolve, reject) => {
+      const req = httpGet(
+        { host: '127.0.0.1', port, path: '/json/list', timeout: 1500 },
+        (res) => {
+          if (res.statusCode !== 200) {
+            res.resume();
+            resolve('[]');
+            return;
+          }
+          let body = '';
+          res.setEncoding('utf8');
+          res.on('data', (chunk) => { body += chunk; });
+          res.on('end', () => resolve(body));
+        }
+      );
+      req.on('timeout', () => { req.destroy(new Error('timeout')); });
+      req.on('error', reject);
     });
-    if (!res.ok) return [];
-    const list = await res.json();
+    const list = JSON.parse(raw);
     if (!Array.isArray(list)) return [];
     return list.filter(
       (t) =>
